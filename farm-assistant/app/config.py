@@ -5,7 +5,6 @@ All defaults are safe for local development with stubs/canned fallbacks.
 
 import os
 
-
 # ── Detector ──────────────────────────────────────────────────────────────────
 # Set DETECTOR=yolo to enable real YOLO inference (requires YOLO_WEIGHTS).
 # Defaults to "stub" so the app works without any heavy ML deps installed.

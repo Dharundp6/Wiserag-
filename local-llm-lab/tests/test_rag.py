@@ -8,7 +8,6 @@ and FaissStore is used for the vector store.
 import os
 
 import numpy as np
-import pytest
 
 from llmlab.clients import MockClient
 from llmlab.embeddings import MockEmbedder

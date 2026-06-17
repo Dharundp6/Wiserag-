@@ -13,7 +13,6 @@ from __future__ import annotations
 import io
 import logging
 from dataclasses import dataclass, field
-from typing import List
 
 from PIL import Image
 
@@ -42,7 +41,7 @@ class Detection:
 
 @dataclass
 class DetectionResult:
-    detections: List[Detection] = field(default_factory=list)
+    detections: list[Detection] = field(default_factory=list)
     image_width: int = 0
     image_height: int = 0
     # Human-readable note about which backend produced this result.
@@ -102,13 +101,13 @@ def _yolo_detect(image_bytes: bytes, weights_path: str) -> DetectionResult:
     Run Ultralytics YOLO inference on image_bytes using the weights at
     weights_path.  Raises ImportError if ultralytics is not installed.
     """
-    try:
-        from ultralytics import YOLO  # type: ignore[import]
-    except ImportError as exc:
+    import importlib.util
+
+    if importlib.util.find_spec("ultralytics") is None:
         raise ImportError(
             "ultralytics is not installed. "
             "Install it with: pip install ultralytics"
-        ) from exc
+        )
 
     import numpy as np
 
@@ -119,7 +118,7 @@ def _yolo_detect(image_bytes: bytes, weights_path: str) -> DetectionResult:
     model = _load_yolo_model(weights_path)
     results = model(img_array, verbose=False)
 
-    detections: List[Detection] = []
+    detections: list[Detection] = []
     for result in results:
         boxes = result.boxes
         if boxes is None:
