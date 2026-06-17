@@ -1,0 +1,11 @@
+# Ruff configuration for ml-foundations.
+line-length = 120
+
+[lint]
+select = ["E", "F", "I"]
+
+[lint.per-file-ignores]
+# Exercise scripts insert the repo root on sys.path and guard optional heavy
+# imports (torch/optuna) before importing them, so module-level imports legitimately
+# appear after statements. Allow E402 for those runnable scripts only.
+"exercises/**/train.py" = ["E402"]
