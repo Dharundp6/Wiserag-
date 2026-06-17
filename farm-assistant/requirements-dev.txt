@@ -1,0 +1,6 @@
+# Development and testing dependencies
+-r requirements.txt
+
+pytest>=8.1.0
+httpx>=0.27.0        # required by FastAPI TestClient
+ruff>=0.4.0

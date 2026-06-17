@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Assistant — Plant Disease Detector</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-icon">🌿</div>
+  <div>
+    <h1>Farm Assistant</h1>
+    <p>Upload a leaf photo to detect plant disease and get plain-language guidance</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Upload card -->
+  <div class="card">
+    <h2>📷 Upload Leaf Image</h2>
+
+    <div id="drop-zone" role="button" tabindex="0" aria-label="Click or drop image here">
+      <div class="drop-icon">🍃</div>
+      <p><strong>Click to browse</strong> or drag &amp; drop a leaf photo here</p>
+      <p style="margin-top:.4rem;font-size:.78rem;color:#a3a3a3">JPEG, PNG, WEBP — max 20 MB</p>
+    </div>
+    <input type="file" id="file-input" accept="image/*" />
+
+    <div id="preview-section">
+      <img id="preview-img" alt="Selected leaf image" />
+      <div class="btn-row">
+        <button class="btn btn-primary" id="analyze-btn">
+          <span id="btn-label">🔍 Analyze</span>
+          <span id="btn-spinner" class="spinner" style="display:none"></span>
+        </button>
+        <button class="btn btn-secondary" id="clear-btn">✕ Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results card -->
+  <div class="card" id="results-section">
+    <h2>🧪 Results</h2>
+    <div id="results-body"></div>
+  </div>
+
+</main>
+
+<footer>Farm Assistant — for reference only; consult an agronomist before treatment</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
