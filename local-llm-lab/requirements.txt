@@ -1,0 +1,9 @@
+requests>=2.31.0
+faiss-cpu>=1.7.4
+numpy>=1.26.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+# Optional: uncomment for real embeddings
+# sentence-transformers>=2.7.0
+# Optional: uncomment for Pinecone
+# pinecone-client>=3.0.0

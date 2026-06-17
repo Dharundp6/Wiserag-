@@ -1,0 +1,12 @@
+- id: p1
+  text: "What is the capital of France?"
+- id: p2
+  text: "Explain the difference between a list and a tuple in Python in one sentence."
+- id: p3
+  text: "Write a haiku about debugging code."
+- id: p4
+  text: "What is 17 multiplied by 13?"
+- id: p5
+  text: "Summarise the concept of retrieval-augmented generation in two sentences."
+- id: p6
+  text: "Name three common sorting algorithms and their average time complexities."

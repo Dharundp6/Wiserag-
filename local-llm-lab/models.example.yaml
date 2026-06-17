@@ -1,0 +1,4 @@
+models:
+  - llama3.2
+  - mistral
+  - phi3
