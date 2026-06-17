@@ -85,3 +85,6 @@ Thumbs.db
 bin/
 obj/
 *.user
+
+# Local build brief — not part of the published portfolio
+implementation_prompt.md
