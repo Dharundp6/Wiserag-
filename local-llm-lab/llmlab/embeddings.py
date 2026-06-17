@@ -49,8 +49,10 @@ class MockEmbedder(Embedder):
     Algorithm
     ---------
     1. SHA-256 digest of UTF-8 encoded text → 32 bytes.
-    2. Repeat those bytes enough times to fill ``_MOCK_DIM`` float32 values.
-    3. View as float32 and slice to exactly ``_MOCK_DIM`` elements.
+    2. Repeat those bytes enough times to fill ``_MOCK_DIM`` values.
+    3. Read each byte as an unsigned integer (0-255) and centre it around zero.
+       (Reading the raw bytes as float32 directly is unsafe: many bit patterns
+       decode to inf/NaN, which destroys the vector during normalisation.)
     4. Normalise to unit L2 length (safe: hash output is never all-zeros).
     """
 
@@ -62,12 +64,12 @@ class MockEmbedder(Embedder):
     def _embed_one(text: str) -> np.ndarray:
         digest = hashlib.sha256(text.encode("utf-8")).digest()  # 32 bytes
 
-        # We need _MOCK_DIM float32 values (= _MOCK_DIM * 4 bytes).
-        # Tile the 32-byte digest enough times then trim.
-        needed_bytes = _MOCK_DIM * 4
-        repeated = (digest * ((needed_bytes // len(digest)) + 1))[:needed_bytes]
+        # Tile the 32-byte digest until we have _MOCK_DIM bytes, then trim.
+        repeated = (digest * ((_MOCK_DIM // len(digest)) + 1))[:_MOCK_DIM]
 
-        vec = np.frombuffer(repeated, dtype=np.float32).copy()  # shape (64,)
+        # Interpret each byte as an integer in [0, 255] and centre around zero
+        # so the vector has both positive and negative components.
+        vec = np.frombuffer(repeated, dtype=np.uint8).astype(np.float32) - 127.5
 
         # Normalise to unit length so inner-product == cosine similarity.
         norm = np.linalg.norm(vec)
