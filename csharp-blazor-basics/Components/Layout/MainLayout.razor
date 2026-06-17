@@ -1,0 +1,21 @@
+@inherits LayoutComponentBase
+
+<div class="layout">
+    <nav class="navbar">
+        <a href="/" class="brand">Blazor Basics</a>
+        <div class="nav-links">
+            <NavLink href="/" Match="NavLinkMatch.All">Home</NavLink>
+            <NavLink href="/greeting">Greeting</NavLink>
+            <NavLink href="/counter">Counter</NavLink>
+            <NavLink href="/todo">To-Do List</NavLink>
+        </div>
+    </nav>
+
+    <main class="content">
+        @Body
+    </main>
+
+    <footer class="footer">
+        <p>Blazor Server — .NET 8 demo</p>
+    </footer>
+</div>

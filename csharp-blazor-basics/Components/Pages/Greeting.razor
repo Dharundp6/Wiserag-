@@ -1,0 +1,70 @@
+@page "/greeting"
+@rendermode InteractiveServer
+
+<PageTitle>Greeting — Blazor Basics</PageTitle>
+
+<h1>Two-way Data Binding</h1>
+
+<p>Type a name below. The greeting updates on every keystroke via <code>@@bind</code>.</p>
+
+<div class="form-row">
+    <label for="nameInput">Your name:</label>
+    <!-- @bind wires the input value to the Name field both ways:
+         reading it on render and writing it back on the "oninput" event. -->
+    <input id="nameInput"
+           type="text"
+           placeholder="Enter your name…"
+           @bind="Name"
+           @bind:event="oninput" />
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Name))
+{
+    <p class="greeting-output">👋 Hello, <strong>@Name</strong>!</p>
+}
+else
+{
+    <p class="hint">Start typing to see the greeting appear.</p>
+}
+
+<hr />
+
+<h2>How it works</h2>
+<ul>
+    <li><code>@@bind="Name"</code> links the input element to the <code>Name</code> C# property.</li>
+    <li><code>@@bind:event="oninput"</code> makes updates happen on every keystroke (the default is <code>onchange</code>, which fires only on blur).</li>
+    <li>No JavaScript needed — Blazor's SignalR circuit handles the round-trip.</li>
+</ul>
+
+@code {
+    // The bound field. Blazor reads and writes this automatically.
+    private string Name { get; set; } = string.Empty;
+}
+
+<style>
+    .form-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.5rem 0;
+    }
+
+    .form-row input {
+        padding: 0.5rem 0.75rem;
+        font-size: 1rem;
+        border: 1px solid #bbc;
+        border-radius: 5px;
+        width: 260px;
+    }
+
+    .greeting-output {
+        font-size: 1.4rem;
+        color: #1a1a2e;
+        margin: 1rem 0;
+    }
+
+    .hint {
+        color: #888;
+        font-style: italic;
+    }
+</style>

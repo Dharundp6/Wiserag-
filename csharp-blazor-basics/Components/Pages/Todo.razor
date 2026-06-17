@@ -1,0 +1,188 @@
+@page "/todo"
+@rendermode InteractiveServer
+
+<PageTitle>To-Do — Blazor Basics</PageTitle>
+
+<h1>Event Handling — To-Do List</h1>
+
+<p>
+    Demonstrates <code>@@onclick</code>, <code>@@bind</code>, keyboard event handling,
+    and rendering a dynamic list from a C# collection.
+</p>
+
+<!-- Add new item form -->
+<div class="add-row">
+    <input type="text"
+           placeholder="Add a task…"
+           @bind="NewItemText"
+           @bind:event="oninput"
+           @onkeydown="HandleKeyDown" />
+    <button class="btn btn-add" @onclick="AddItem" disabled="@string.IsNullOrWhiteSpace(NewItemText)">
+        Add
+    </button>
+</div>
+
+@if (Items.Count == 0)
+{
+    <p class="empty-hint">No tasks yet. Add one above.</p>
+}
+else
+{
+    <ul class="todo-list">
+        @foreach (var item in Items)
+        {
+            <!-- Each iteration captures its own item reference for the lambdas below -->
+            <li class="todo-item @(item.Done ? "done" : "")">
+                <!-- Checkbox toggles the Done flag via two-way bind -->
+                <input type="checkbox" @bind="item.Done" />
+                <span class="todo-text">@item.Text</span>
+                <button class="btn-remove" @onclick="() => RemoveItem(item)" title="Remove">✕</button>
+            </li>
+        }
+    </ul>
+
+    <div class="summary">
+        @{
+            var doneCount    = Items.Count(i => i.Done);
+            var pendingCount = Items.Count - doneCount;
+        }
+        <span>@pendingCount pending</span> · <span>@doneCount done</span>
+        @if (doneCount > 0)
+        {
+            <button class="btn-clear" @onclick="ClearDone">Clear completed</button>
+        }
+    </div>
+}
+
+@code {
+    // Simple model for a to-do item
+    private class TodoItem
+    {
+        public string Text { get; init; } = string.Empty;
+        public bool   Done { get; set;  }
+    }
+
+    // Mutable list that Blazor re-renders when changed
+    private List<TodoItem> Items { get; } = new();
+
+    // Bound to the text input
+    private string NewItemText { get; set; } = string.Empty;
+
+    private void AddItem()
+    {
+        var text = NewItemText.Trim();
+        if (string.IsNullOrEmpty(text)) return;
+
+        Items.Add(new TodoItem { Text = text });
+        NewItemText = string.Empty; // clear the input after adding
+    }
+
+    private void RemoveItem(TodoItem item) => Items.Remove(item);
+
+    private void ClearDone() => Items.RemoveAll(i => i.Done);
+
+    // Allow pressing Enter to add an item
+    private void HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter") AddItem();
+    }
+}
+
+<style>
+    .add-row {
+        display: flex;
+        gap: 0.75rem;
+        margin: 1.5rem 0;
+    }
+
+    .add-row input {
+        flex: 1;
+        padding: 0.5rem 0.75rem;
+        font-size: 1rem;
+        border: 1px solid #bbc;
+        border-radius: 5px;
+    }
+
+    .btn {
+        padding: 0.5rem 1.2rem;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        color: #fff;
+    }
+
+    .btn-add {
+        background: #1a1a2e;
+    }
+
+    .btn-add:disabled {
+        background: #888;
+        cursor: not-allowed;
+    }
+
+    .todo-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .todo-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.6rem 0.5rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .todo-item.done .todo-text {
+        text-decoration: line-through;
+        color: #aaa;
+    }
+
+    .todo-text {
+        flex: 1;
+    }
+
+    .btn-remove {
+        background: none;
+        border: none;
+        color: #c0392b;
+        cursor: pointer;
+        font-size: 0.9rem;
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+    }
+
+    .btn-remove:hover {
+        background: #fde;
+    }
+
+    .summary {
+        margin-top: 1rem;
+        color: #666;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-clear {
+        background: none;
+        border: 1px solid #bbb;
+        border-radius: 4px;
+        padding: 0.2rem 0.6rem;
+        cursor: pointer;
+        font-size: 0.85rem;
+        margin-left: 0.5rem;
+    }
+
+    .btn-clear:hover {
+        background: #f5f5f5;
+    }
+
+    .empty-hint {
+        color: #888;
+        font-style: italic;
+    }
+</style>

@@ -1,0 +1,80 @@
+@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Home — Blazor Basics</PageTitle>
+
+<h1>Blazor Basics</h1>
+<p class="lead">
+    A minimal Blazor Server app demonstrating two core interactive patterns.
+</p>
+
+<div class="card-grid">
+
+    <div class="demo-card">
+        <h2>Two-way Data Binding</h2>
+        <p>
+            The <strong>Greeting</strong> page shows <code>@@bind</code> in action: an
+            <code>&lt;input&gt;</code> is bound to a C# field and the UI updates on every
+            keystroke — no JavaScript required.
+        </p>
+        <a href="/greeting" class="btn">Try it →</a>
+    </div>
+
+    <div class="demo-card">
+        <h2>Event Handling</h2>
+        <p>
+            The <strong>Counter</strong> page uses <code>@@onclick</code> to increment and
+            decrement a value, and the <strong>To-Do List</strong> page lets you add and
+            remove items from a live list.
+        </p>
+        <a href="/counter" class="btn">Counter →</a>
+        <a href="/todo" class="btn btn-secondary">To-Do →</a>
+    </div>
+
+</div>
+
+<style>
+    .lead {
+        font-size: 1.1rem;
+        color: #555;
+        margin-bottom: 2rem;
+    }
+
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .demo-card {
+        border: 1px solid #dde;
+        border-radius: 8px;
+        padding: 1.5rem;
+        background: #fafafe;
+    }
+
+    .demo-card h2 {
+        margin-top: 0;
+        font-size: 1.15rem;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 0.75rem;
+        margin-right: 0.5rem;
+        padding: 0.45rem 1rem;
+        background: #1a1a2e;
+        color: #fff;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    .btn-secondary {
+        background: #4a4a6a;
+    }
+
+    .btn:hover {
+        opacity: 0.85;
+    }
+</style>
