@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyse Resume — SkillScan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="navbar-brand">SkillScan</a>
+      <ul class="navbar-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/analyze" class="active">Analyse</a></li>
+        <li><a href="/generate">Generate</a></li>
+        <li><a href="/chat">Chat</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container-narrow">
+    <h1 class="section-title">Analyse Resume</h1>
+    <p class="section-sub">Upload your resume to get role predictions and personalised feedback.</p>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    {% if not predictions %}
+      <!-- Upload form -->
+      <div class="card">
+        <form method="POST" action="/analyze" enctype="multipart/form-data" id="upload-form">
+          <label class="form-label" for="file-input">Resume file</label>
+          <div class="upload-area" id="upload-area">
+            <input type="file" id="file-input" name="resume" accept=".pdf,.docx,.txt">
+            <span class="upload-icon">&#128196;</span>
+            <p>Drag &amp; drop your resume here, or click to browse</p>
+            <p class="filename" id="filename-display"></p>
+            <p class="supported-formats">Supported formats: PDF, DOCX, TXT &mdash; max 10 MB</p>
+          </div>
+          <div style="margin-top:1.25rem; text-align:center;">
+            <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
+              Analyse Resume
+            </button>
+          </div>
+        </form>
+      </div>
+
+    {% else %}
+      <!-- Results -->
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+          <div class="card-title" style="margin-bottom:0;">Results for <em>{{ filename }}</em></div>
+          <a href="/analyze" class="btn btn-secondary btn-sm">Analyse another</a>
+        </div>
+        <hr class="divider">
+
+        <h3 style="font-size:0.95rem; font-weight:600; margin-bottom:0.85rem; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.04em;">Predicted Roles</h3>
+
+        {% if predictions %}
+          <div class="predictions-list">
+            {% for label, score in predictions %}
+              <div class="prediction-item">
+                <span class="prediction-badge">{{ label }}</span>
+                <div class="prediction-bar-wrap">
+                  <div class="prediction-bar" style="width: {{ (score * 100) | round(1) }}%;"></div>
+                </div>
+                <span class="prediction-pct">{{ (score * 100) | round(1) }}%</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-info">
+            No trained model found. Run <code>make train</code> first to enable role prediction.
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          Resume Feedback
+          {% if not predictions %}
+            <span class="badge badge-muted" style="margin-left:0.5rem;">offline</span>
+          {% endif %}
+        </div>
+        <div class="markdown-body" id="feedback-content" data-raw="{{ feedback | e }}"></div>
+      </div>
+
+      <div style="text-align:center; margin-top:1.25rem;">
+        <a href="/chat" class="btn btn-secondary">Continue in Chat</a>
+        <a href="/generate" class="btn btn-primary" style="margin-left:0.5rem;">Generate Resume</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <footer class="footer">
+    <p>SkillScan &mdash; resume analysis, generation &amp; career chat</p>
+  </footer>
+
+  <!-- marked.js for markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script>
+    // Render markdown feedback
+    const feedbackEl = document.getElementById("feedback-content");
+    if (feedbackEl) {
+      const raw = feedbackEl.getAttribute("data-raw") || "";
+      if (raw) {
+        feedbackEl.innerHTML = marked.parse(raw);
+      }
+    }
+  </script>
+</body>
+</html>

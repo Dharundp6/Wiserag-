@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillScan — Resume Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="navbar-brand">SkillScan</a>
+      <ul class="navbar-links">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/analyze">Analyse</a></li>
+        <li><a href="/generate">Generate</a></li>
+        <li><a href="/chat">Chat</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Understand Your <span>Resume</span></h1>
+    <p>
+      Upload your resume for instant role predictions and expert feedback,
+      generate a polished LaTeX CV, or chat with a career assistant — all in one place.
+    </p>
+    <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+      <a href="/analyze" class="btn btn-primary btn-lg">Analyse Resume</a>
+      <a href="/generate" class="btn btn-secondary btn-lg">Generate CV</a>
+    </div>
+  </section>
+
+  <!-- Feature cards -->
+  <div class="container">
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <span class="feature-icon">&#128269;</span>
+        <h3>Analyse</h3>
+        <p>
+          Upload a PDF, DOCX, or TXT resume. Get predicted job roles with confidence scores
+          and actionable feedback tailored to your profile.
+        </p>
+        <a href="/analyze" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">&#128196;</span>
+        <h3>Generate</h3>
+        <p>
+          Fill in a structured form and receive a professional LaTeX resume ready to compile —
+          or a compiled PDF if LaTeX is installed on the server.
+        </p>
+        <a href="/generate" class="btn btn-primary btn-sm">Build Resume</a>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">&#128172;</span>
+        <h3>Chat</h3>
+        <p>
+          Ask career questions, get interview tips, or discuss your resume analysis with
+          an AI career assistant. Context from your last analysis is loaded automatically.
+        </p>
+        <a href="/chat" class="btn btn-primary btn-sm">Start Chatting</a>
+      </div>
+
+    </div>
+
+    <!-- How it works -->
+    <div style="margin-top:3.5rem;">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-sub">Three steps to a stronger application</p>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.5rem;">
+        <div>
+          <div style="font-size:1.5rem; font-weight:700; color:var(--color-primary); margin-bottom:0.4rem;">01</div>
+          <h4 style="margin-bottom:0.4rem;">Upload your resume</h4>
+          <p style="font-size:0.875rem; color:var(--color-text-muted);">Supports PDF, DOCX, and plain text files up to 10 MB.</p>
+        </div>
+        <div>
+          <div style="font-size:1.5rem; font-weight:700; color:var(--color-primary); margin-bottom:0.4rem;">02</div>
+          <h4 style="margin-bottom:0.4rem;">Receive instant analysis</h4>
+          <p style="font-size:0.875rem; color:var(--color-text-muted);">Role predictions from a trained ML classifier plus AI-powered feedback.</p>
+        </div>
+        <div>
+          <div style="font-size:1.5rem; font-weight:700; color:var(--color-primary); margin-bottom:0.4rem;">03</div>
+          <h4 style="margin-bottom:0.4rem;">Improve and iterate</h4>
+          <p style="font-size:0.875rem; color:var(--color-text-muted);">Use the chat assistant and resume generator to refine your application.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>SkillScan &mdash; resume analysis, generation &amp; career chat</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

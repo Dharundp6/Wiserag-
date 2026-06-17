@@ -1,0 +1,42 @@
+%% Resume template — moderncv classic style
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.85]{geometry}
+\usepackage{enumitem}
+
+%% Personal data
+\name{{{NAME}}}{}
+\phone[mobile]{{{PHONE}}}
+\email{{{EMAIL}}}
+\social[linkedin]{{{LINKEDIN}}}
+\social[github]{{{GITHUB}}}
+
+\begin{document}
+
+\makecvtitle
+
+%% Professional Summary
+\section{Professional Summary}
+\cvitem{}{{{SUMMARY}}}
+
+%% Experience
+\section{Experience}
+{{EXPERIENCE_BLOCK}}
+
+%% Education
+\section{Education}
+{{EDUCATION_BLOCK}}
+
+%% Skills
+\section{Skills}
+\cvitem{}{{{SKILLS}}}
+
+%% Projects
+\section{Projects}
+{{PROJECTS_BLOCK}}
+
+\end{document}

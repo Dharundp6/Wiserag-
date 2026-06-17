@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Chat — SkillScan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="navbar-brand">SkillScan</a>
+      <ul class="navbar-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/analyze">Analyse</a></li>
+        <li><a href="/generate">Generate</a></li>
+        <li><a href="/chat" class="active">Chat</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container-narrow">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.5rem;">
+      <div>
+        <h1 class="section-title" style="margin-bottom:0.1rem;">Career Assistant</h1>
+        <p class="section-sub" style="margin-bottom:0;">Ask anything about your resume, career, or job search.</p>
+      </div>
+      <div>
+        {% if llm_mode == "gemini" %}
+          <span class="badge badge-success">Gemini</span>
+        {% else %}
+          <span class="badge badge-muted">Offline mode</span>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if has_context %}
+      <div class="alert alert-info" style="margin-bottom:1rem;">
+        &#128196; Analysis context loaded — the assistant has context from your last resume upload.
+      </div>
+    {% endif %}
+
+    {% if llm_mode != "gemini" %}
+      <div class="alert alert-warning" style="margin-bottom:1rem;">
+        Running in offline mode. Set <code>GEMINI_API_KEY</code> in your <code>.env</code> file for live AI responses.
+      </div>
+    {% endif %}
+
+    <!-- Chat window -->
+    <div class="card" style="padding:0;">
+      <div class="chat-window" id="chat-window">
+        <div class="chat-bubble bot">
+          Hello! I'm your career assistant. Ask me about your resume, job applications,
+          interview tips, or anything career-related.
+        </div>
+      </div>
+      <div style="padding:1rem; border-top:1px solid var(--color-border);">
+        <form id="chat-form" class="chat-input-row" autocomplete="off">
+          <input
+            type="text"
+            id="chat-input"
+            class="form-input"
+            placeholder="Type a message… (Enter to send)"
+            autocomplete="off"
+          >
+          <button type="submit" class="btn btn-primary" id="send-btn">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Suggested questions -->
+    <div style="margin-top:1.25rem;">
+      <p style="font-size:0.82rem; color:var(--color-text-muted); margin-bottom:0.6rem;">Suggested questions:</p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <button class="btn btn-secondary btn-sm suggestion-btn">How do I tailor my resume for a Data Scientist role?</button>
+        <button class="btn btn-secondary btn-sm suggestion-btn">What are the most in-demand skills for DevOps engineers?</button>
+        <button class="btn btn-secondary btn-sm suggestion-btn">How should I prepare for a technical interview?</button>
+        <button class="btn btn-secondary btn-sm suggestion-btn">Give me tips for writing a strong cover letter.</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>SkillScan &mdash; resume analysis, generation &amp; career chat</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script>
+    // Wire suggestion buttons to populate the chat input
+    document.querySelectorAll(".suggestion-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const input = document.getElementById("chat-input");
+        if (input) {
+          input.value = btn.textContent;
+          input.focus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

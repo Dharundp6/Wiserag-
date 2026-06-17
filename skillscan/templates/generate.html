@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Resume — SkillScan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="navbar-brand">SkillScan</a>
+      <ul class="navbar-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/analyze">Analyse</a></li>
+        <li><a href="/generate" class="active">Generate</a></li>
+        <li><a href="/chat">Chat</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="section-title">Generate Resume</h1>
+    <p class="section-sub">
+      Fill in your details below. You'll receive a professional LaTeX resume — compiled to PDF
+      if LaTeX is available, otherwise as a <code>.tex</code> source file.
+    </p>
+
+    <form method="POST" action="/generate" id="generate-form">
+
+      <!-- Personal Information -->
+      <div class="card">
+        <div class="card-title">Personal Information</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Full Name <span style="color:var(--color-danger)">*</span></label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="Jane Smith" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="jane@example.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" class="form-input" placeholder="+44 7700 900000">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="linkedin">LinkedIn</label>
+            <input type="text" id="linkedin" name="linkedin" class="form-input" placeholder="linkedin.com/in/janesmith">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="github">GitHub</label>
+          <input type="text" id="github" name="github" class="form-input" placeholder="github.com/janesmith">
+        </div>
+      </div>
+
+      <!-- Professional Summary -->
+      <div class="card">
+        <div class="card-title">Professional Summary</div>
+        <div class="form-group">
+          <label class="form-label" for="summary">Summary</label>
+          <textarea id="summary" name="summary" class="form-textarea" style="min-height:110px;"
+            placeholder="Concise overview of your background, key skills, and career goals (2-4 sentences)…"></textarea>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="card">
+        <div class="card-title">Skills</div>
+        <div class="form-group">
+          <label class="form-label" for="skills">Technical Skills</label>
+          <textarea id="skills" name="skills" class="form-textarea"
+            placeholder="Python, SQL, React, Docker, Kubernetes, TensorFlow, Git, AWS, Figma…"></textarea>
+          <p style="font-size:0.8rem; color:var(--color-text-muted); margin-top:0.3rem;">Separate skills with commas.</p>
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="card">
+        <div class="card-title">Experience</div>
+        <div id="experience-container"></div>
+        <button type="button" class="add-entry-btn">+ Add experience</button>
+      </div>
+
+      <!-- Education -->
+      <div class="card">
+        <div class="card-title">Education</div>
+        <div id="education-container"></div>
+        <button type="button" class="add-entry-btn">+ Add education</button>
+      </div>
+
+      <!-- Projects -->
+      <div class="card">
+        <div class="card-title">Projects <span style="font-size:0.8rem; color:var(--color-text-muted); font-weight:400;">(optional)</span></div>
+        <div id="projects-container"></div>
+        <button type="button" class="add-entry-btn">+ Add project</button>
+      </div>
+
+      <!-- Submit -->
+      <div style="text-align:center; padding:1.5rem 0;">
+        <button type="submit" class="btn btn-primary btn-lg" id="generate-submit-btn">
+          Generate Resume
+        </button>
+        <p style="font-size:0.8rem; color:var(--color-text-muted); margin-top:0.75rem;">
+          Download will start automatically. PDF if LaTeX is available, otherwise <code>.tex</code> source.
+        </p>
+      </div>
+
+    </form>
+  </div>
+
+  <footer class="footer">
+    <p>SkillScan &mdash; resume analysis, generation &amp; career chat</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
