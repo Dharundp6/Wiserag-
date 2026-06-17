@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python:
+    name: Lint & test (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - rag-retrieval-system
+          - farm-assistant
+          - skillscan
+          - ml-foundations
+          - local-llm-lab
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Install project dependencies
+        working-directory: ${{ matrix.project }}
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f requirements-dev.txt ]; then pip install -r requirements-dev.txt; fi
+
+      - name: Lint
+        working-directory: ${{ matrix.project }}
+        run: ruff check .
+
+      - name: Test
+        working-directory: ${{ matrix.project }}
+        run: |
+          if [ -d tests ]; then pytest -q; else echo "no tests directory, skipping"; fi
+
+  dotnet:
+    name: Build (csharp-blazor-basics)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build
+        working-directory: csharp-blazor-basics
+        run: |
+          if ls *.sln *.csproj >/dev/null 2>&1 || find . -name '*.csproj' | grep -q .; then
+            dotnet build --nologo
+          else
+            echo "no .NET project found, skipping"
+          fi
